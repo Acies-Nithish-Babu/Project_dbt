@@ -5,3 +5,6 @@ where d_date <= current_date
 {% if is_incremental() %}
   and d_date > (select max(d_date) from {{ this }})
 {% endif %}
+
+
+-- kjdckjwdejc

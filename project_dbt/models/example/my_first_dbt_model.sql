@@ -7,22 +7,37 @@
     Try changing "table" to "view" below
 */
 
-{{ config(materialized='table', alias='first_model') }}
+-- {{ config(materialized='table', alias='first_model') }}
 
-with source_data as (
+-- with source_data as (
 
-    select 1 as id
-    union all
-    select null as id
+--     select 1 as id
+--     union all
+--     select null as id
 
     
 
-)
+-- )
 
 -- select *,{{var('my_first_variable')}} as my_first_variable
 -- from source_data
 -- where id >= {{var('my_third_variable')}} 
 
+-- select *
+-- from source_data
+-- where id is not null
+
+{{ config(materialized='table', alias='first_model') }}
+
+with source_data as (
+
+    select 1 as id, 'CA' as state, '2020-01-01 00:00:00.000'::timestamp as updated_at
+    union all
+    select null as id, 'CT' as state, '2020-01-01 00:00:00.000'::timestamp as updated_at
+    union all
+    select 3 as id, 'VT' as state, '2020-01-01 00:00:00.000'::timestamp as updated_at
+
+)
+
 select *
 from source_data
-where id is not null
